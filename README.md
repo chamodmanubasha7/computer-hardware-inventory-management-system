@@ -9,8 +9,6 @@ A PHP and CodeIgniter 4 web application for managing a computer hardware store: 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-> Final-year IT undergraduate project.
-
 ---
 
 ## Table of Contents
@@ -296,6 +294,6 @@ computer-hardware-inventory-management-system/
 This project is licensed under the **MIT License**; see [LICENSE](LICENSE).
 
 **Author:** [@chamodmanubasha7](https://github.com/chamodmanubasha7)
-Final-year IT undergraduate project, 2026.
+© 2026
 
 Built with [CodeIgniter 4](https://codeigniter.com/), [Bootstrap](https://getbootstrap.com/) and [Dompdf](https://github.com/dompdf/dompdf).
