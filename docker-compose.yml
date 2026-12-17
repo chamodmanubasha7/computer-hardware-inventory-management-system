@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: hardware_inventory_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_DATABASE: hardware_inventory
+      MYSQL_USER: inventory_user
+      MYSQL_PASSWORD: inventory_pass
+      TZ: Asia/Colombo
+    ports:
+      - "3307:3306"
+    volumes:
+      - inventory_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot_dev_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    container_name: hardware_inventory_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html/app
+      - ./public:/var/www/html/public
+      - ./.env:/var/www/html/.env:ro
+      - inventory_writable_data:/var/www/html/writable
+    command: >
+      sh -c "php spark migrate --all
+      && php spark db:seed DatabaseSeeder
+      && apache2-foreground"
+
+volumes:
+  inventory_mysql_data:
+  inventory_writable_data:

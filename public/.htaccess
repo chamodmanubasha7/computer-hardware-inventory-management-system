@@ -1,0 +1,21 @@
+Options -Indexes
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^assets/?$ index.php [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L,NC,QSA]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 index.php
+</IfModule>
+
+# Hardware galleries: up to 8 images of 4 MB each per save (see AssetImageModel).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 5M
+    php_value post_max_size 48M
+    php_value max_file_uploads 20
+</IfModule>

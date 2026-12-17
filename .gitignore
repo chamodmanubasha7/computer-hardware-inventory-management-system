@@ -1,0 +1,57 @@
+#--------------------------------------------------------------------
+# Secrets and local configuration - NEVER commit these
+#--------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+#--------------------------------------------------------------------
+# Dependencies (reinstalled with `composer install`)
+#--------------------------------------------------------------------
+/vendor/
+
+#--------------------------------------------------------------------
+# CodeIgniter runtime files (cache, logs, sessions, debug toolbar)
+#--------------------------------------------------------------------
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+
+#--------------------------------------------------------------------
+# Private uploads (payment receipts, invoice PDFs, complaint files)
+#--------------------------------------------------------------------
+/writable/uploads/
+/writable/invoices/
+/writable/complaints/
+
+#--------------------------------------------------------------------
+# Public uploads: only the sample hardware photos are kept.
+# Bank logos and any new uploads stay local.
+#--------------------------------------------------------------------
+/public/uploads/banks/*
+!/public/uploads/banks/.gitkeep
+
+#--------------------------------------------------------------------
+# Database dumps (only the sanitised sample in /database is committed)
+#--------------------------------------------------------------------
+*.sql
+*.sql.gz
+!/database/*.sql
+
+#--------------------------------------------------------------------
+# Editors, OS and tooling
+#--------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.phpunit.result.cache
+/build/

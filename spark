@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+use CodeIgniter\Boot;
+use Config\Paths;
+
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
+chdir(FCPATH);
+
+require_once FCPATH . '../vendor/autoload.php';
+
+require FCPATH . '../app/Config/Paths.php';
+$paths = new Paths();
+
+require $paths->systemDirectory . '/Boot.php';
+exit(Boot::bootSpark($paths));
